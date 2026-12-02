@@ -9,6 +9,10 @@ import org.springframework.http.HttpStatus;
 @Getter
 @RequiredArgsConstructor
 public enum ErrorCode {
+    DELIVERY_ADDRESS_REQUIRED(HttpStatus.CONFLICT, "기본 배달 주소를 먼저 설정해 주세요."),
+    ADDRESS_NOT_FOUND(HttpStatus.BAD_REQUEST, "주소를 찾을 수 없어요. 정확한 주소를 입력해 주세요."),
+    ADDRESS_AMBIGUOUS(HttpStatus.BAD_REQUEST, "주소를 하나로 확인할 수 없어요. 도로명과 건물번호를 입력해 주세요."),
+    ADDRESS_LOOKUP_UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "주소를 확인하지 못했어요. 잠시 후 다시 시도해 주세요."),
     IDEMPOTENCY_CONFLICT(HttpStatus.CONFLICT, "같은 구매 식별자로 다른 주문을 요청할 수 없어요."),
     INVALID_WEBHOOK(HttpStatus.UNAUTHORIZED, "웹훅을 검증하지 못했어요."),
     REFUND_NOT_FOUND(HttpStatus.NOT_FOUND, "환불 요청을 찾을 수 없어요."),
