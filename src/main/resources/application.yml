@@ -8,6 +8,9 @@ server:
   error:
     include-message: never
 app:
+  location:
+    default-radius-km: ${RESTAURANT_RADIUS_KM:5}
+    kakao-rest-api-key: ${KAKAO_REST_API_KEY:}
   refund:
     webhook-security-key: ${TOSS_WEBHOOK_SECURITY_KEY:}
     enabled: ${REFUND_RECOVERY_ENABLED:true}

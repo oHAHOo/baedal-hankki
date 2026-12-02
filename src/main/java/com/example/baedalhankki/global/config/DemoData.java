@@ -9,6 +9,7 @@ import com.example.baedalhankki.menu.entity.Menu;
 import com.example.baedalhankki.menu.repository.MenuRepository;
 import com.example.baedalhankki.restaurant.entity.Restaurant;
 import com.example.baedalhankki.restaurant.repository.RestaurantRepository;
+import com.example.baedalhankki.location.entity.GeoPoint;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -41,6 +42,7 @@ public class DemoData implements CommandLineRunner {
         if (restaurants.count() == 0) {
             var owner = members.findByLoginId("owner01").orElseThrow();
             var restaurant = restaurants.save(Restaurant.create("한끼식당", 3000, owner));
+            restaurant.changeLocation("데모 위치 · 서울시청 인근 (실제 가게 주소 아님)", new GeoPoint(37.5665, 126.9780));
             menus.save(Menu.create(restaurant.getId(), "제육덮밥", 9000));
             menus.save(Menu.create(restaurant.getId(), "김치찌개", 8000));
             menus.save(Menu.create(restaurant.getId(), "비빔밥", 8500));

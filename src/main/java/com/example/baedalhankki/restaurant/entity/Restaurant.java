@@ -19,9 +19,13 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Index;
+import com.example.baedalhankki.location.entity.GeoPoint;
 
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
+@Table(name = "restaurant", indexes = @Index(name = "idx_restaurant_coordinates", columnList = "latitude,longitude"))
 @Getter
 public class Restaurant extends BaseEntity {
     @Id
@@ -36,6 +40,18 @@ public class Restaurant extends BaseEntity {
 
     @Column(name = "owner_id", unique = true)
     private Long ownerId;
+
+    @Column(length = 255)
+    private String address;
+
+    private Double latitude;
+    private Double longitude;
+
+    public void changeLocation(String address, GeoPoint point) {
+        this.address = address;
+        latitude = point.latitude();
+        longitude = point.longitude();
+    }
 
     public static Restaurant create(String name, int deliveryFee, Member owner) {
         if (deliveryFee < 0 || owner == null || owner.getId() == null
