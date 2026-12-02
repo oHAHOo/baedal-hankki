@@ -5,6 +5,11 @@ import lombok.RequiredArgsConstructor;
 import com.example.baedalhankki.restaurant.dto.MenusResponseDto;
 import com.example.baedalhankki.restaurant.dto.RestaurantResponseDto;
 import com.example.baedalhankki.restaurant.service.CatalogService;
+import com.example.baedalhankki.restaurant.facade.NearbyRestaurantFacade;
+import com.example.baedalhankki.restaurant.dto.NearbyRestaurantsResponseDto;
+import com.example.baedalhankki.global.security.AuthMember;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import org.springframework.http.ResponseEntity;
 
@@ -20,6 +25,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class CatalogController {
     private final CatalogService catalogService;
+    private final NearbyRestaurantFacade nearby;
+
+    @GetMapping
+    public ResponseEntity<NearbyRestaurantsResponseDto> getNearbyRestaurants(@AuthenticationPrincipal AuthMember member,
+            @RequestParam(required = false) Double radiusKm, @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return ResponseEntity.ok(nearby.search(member.memberId(), radiusKm, page, size));
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<RestaurantResponseDto> getRestaurant(@PathVariable @Positive Long id) {
