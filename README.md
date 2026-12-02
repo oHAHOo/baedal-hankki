@@ -53,6 +53,8 @@ curl -b customer.cookies -H 'Content-Type: application/json' \
 
 ## API
 
+기본 배달 주소 기준 주변 가게 조회는 [주소·거리 필터 안내](docs/nearby-restaurants.md)를 참고하세요. 기본 반경은 5km이며 주소 등록·변경에는 KAKAO_REST_API_KEY 설정이 필요합니다.
+
 주문 생성에는 구매 시도마다 생성한 `Idempotency-Key` 헤더(영문·숫자·밑줄·하이픈 8~64자)가 필요합니다. 같은 구매를 재시도할 때는 같은 키를 유지하고, 새 구매에는 새 키를 사용합니다. 같은 키로 다른 내용을 보내면 409입니다.
 
 [환불 정책](docs/refund-policy.md)과 [환불 API·자동 복구 실행 안내](docs/refund-implementation.md)를 참고하세요.
@@ -64,6 +66,10 @@ curl -b customer.cookies -H 'Content-Type: application/json' \
 | POST | /api/auth/signup | 비로그인 |
 | POST | /api/auth/login | 비로그인 |
 | GET | /api/members/me | 고객·사장님 |
+| PUT / GET | /api/members/me/delivery-address | 고객 |
+| GET | /api/restaurants | 고객, 저장한 주소 기준 주변 목록 |
+| PUT | /api/owner/restaurant/location | 운영 음식점 사장님 |
+| PUT | /api/admin/restaurants/{id}/location | 운영자 |
 | GET | /api/restaurants/{id} | 고객·사장님 |
 | GET | /api/restaurants/{id}/menus | 고객·사장님 |
 | POST | /api/orders | 고객 |
